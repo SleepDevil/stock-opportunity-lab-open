@@ -1,0 +1,1654 @@
+/* 活体神经网络星云空间观测舱 —— 深空星云紫蓝 + 荧光青 + 液态玻璃美学 */
+@property --evo-beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  --evo-void: #04060e;
+  --evo-glass: rgba(12, 16, 36, 0.56);
+  --evo-glass-strong: rgba(10, 14, 30, 0.78);
+  --evo-glass-hover: rgba(24, 31, 62, 0.68);
+  --evo-border: rgba(167, 139, 250, 0.16);
+  --evo-border-bright: rgba(34, 211, 238, 0.34);
+  --evo-text: #f1f5f9;
+  --evo-muted: #9aa7c2;
+  --evo-cyan: #22d3ee;
+  --evo-cyan-soft: rgba(34, 211, 238, 0.14);
+  --evo-violet: #a78bfa;
+  --evo-violet-soft: rgba(167, 139, 250, 0.16);
+  --evo-indigo: #6366f1;
+  --evo-emerald: #34d399;
+  --evo-rose: #fb7185;
+  --evo-amber: #fbbf24;
+  --evo-family: 'Space Grotesk', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* 主空间容器 */
+.evo-space {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  background-color: var(--evo-void);
+  color: var(--evo-text);
+  font-family: var(--evo-family);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.evo-space *,
+.evo-space *::before,
+.evo-space *::after {
+  box-sizing: border-box;
+}
+
+.evo-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 深空流体极光背景层 */
+.evo-aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(30, 27, 75, 0.55), transparent 72%);
+}
+
+.evo-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.36;
+  will-change: transform;
+}
+
+.evo-orb-violet {
+  width: 560px;
+  height: 560px;
+  top: -160px;
+  left: -120px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.72), transparent 70%);
+  animation: evo-aurora-1 22s ease-in-out infinite alternate;
+}
+
+.evo-orb-cyan {
+  width: 520px;
+  height: 520px;
+  bottom: -140px;
+  right: -100px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.58), transparent 70%);
+  animation: evo-aurora-2 26s ease-in-out infinite alternate;
+}
+
+.evo-orb-indigo {
+  width: 440px;
+  height: 440px;
+  top: 28%;
+  left: 42%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.42), transparent 70%);
+  animation: evo-aurora-3 28s ease-in-out infinite alternate;
+}
+
+.evo-grid-veil {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(167, 139, 250, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.028) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 20%, transparent 100%);
+}
+
+@keyframes evo-aurora-1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(90px, 60px, 0) scale(1.12); }
+}
+
+@keyframes evo-aurora-2 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-80px, -55px, 0) scale(1.1); }
+}
+
+@keyframes evo-aurora-3 {
+  0% { transform: translate3d(-40px, 20px, 0) scale(0.95); }
+  100% { transform: translate3d(55px, -35px, 0) scale(1.08); }
+}
+
+/* 顶部极简悬浮玻璃导航岛 */
+.evo-float-header {
+  position: fixed;
+  top: 16px;
+  left: 20px;
+  right: 20px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.evo-header-island {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(9, 13, 29, 0.62);
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  backdrop-filter: blur(22px) saturate(165%);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.evo-island-right {
+  padding-right: 6px;
+}
+
+.evo-back-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--evo-muted);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 5px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.evo-back-pill:hover {
+  color: var(--evo-text);
+  background: rgba(167, 139, 250, 0.14);
+}
+
+.evo-island-sep {
+  width: 1px;
+  height: 16px;
+  background: rgba(167, 139, 250, 0.22);
+}
+
+.evo-space-brand {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  padding-right: 6px;
+  background: linear-gradient(90deg, #f8fafc 10%, #a5f3fc 60%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.evo-micro-telemetry {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 6px;
+  font-size: 0.8125rem;
+  color: var(--evo-muted);
+  white-space: nowrap;
+}
+
+.evo-micro-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.evo-micro-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(167, 139, 250, 0.45);
+}
+
+.evo-circle-btn {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, 0.26);
+  background: rgba(34, 211, 238, 0.1);
+  color: var(--evo-cyan);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.evo-circle-btn:hover:not(:disabled) {
+  background: rgba(34, 211, 238, 0.22);
+  border-color: var(--evo-cyan);
+}
+
+.evo-circle-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.evo-spin {
+  animation: evo-spin-kf 0.85s linear infinite;
+}
+
+@keyframes evo-spin-kf {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 液态玻璃聚光灯卡片 & 旋转流光边框 */
+.evo-glass-card {
+  position: relative;
+  border-radius: 18px;
+  background: var(--evo-glass);
+  border: 1px solid var(--evo-border);
+  backdrop-filter: blur(22px) saturate(150%);
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+}
+
+.evo-card-clickable {
+  cursor: pointer;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.evo-card-clickable:hover {
+  transform: translateY(-2px);
+  border-color: var(--evo-border-bright);
+}
+
+.evo-spotlight-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(34, 211, 238, 0.14),
+    rgba(139, 92, 246, 0.06) 38%,
+    transparent 70%
+  );
+  z-index: 0;
+}
+
+.evo-glass-card:hover .evo-spotlight-layer {
+  opacity: 1;
+}
+
+.evo-border-beam::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--evo-beam-angle),
+    transparent 0deg,
+    transparent 230deg,
+    rgba(167, 139, 250, 0.72) 285deg,
+    rgba(34, 211, 238, 0.92) 330deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: evo-beam-rotate 7s linear infinite;
+  z-index: 2;
+}
+
+@keyframes evo-beam-rotate {
+  from { --evo-beam-angle: 0deg; }
+  to { --evo-beam-angle: 360deg; }
+}
+
+.evo-glass-inner {
+  position: relative;
+  z-index: 1;
+  padding: 20px 22px;
+  height: 100%;
+  min-width: 0;
+}
+
+/* 加载与错误居中态 */
+.evo-center-state {
+  position: relative;
+  z-index: 10;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+}
+
+.evo-loading-orb {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e0f2fe, #22d3ee 45%, #4f46e5 85%);
+  box-shadow: 0 0 42px rgba(34, 211, 238, 0.55);
+  animation: evo-pulse-orb 1.8s ease-in-out infinite;
+}
+
+@keyframes evo-pulse-orb {
+  0%, 100% { transform: scale(0.92); opacity: 0.75; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+/* 模式 1：全屏 3D 神经星云舞台 */
+.evo-nebula-stage {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.evo-neural-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.evo-neural-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.evo-neural-tooltip {
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+  max-width: 240px;
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: rgba(9, 13, 29, 0.88);
+  border: 1px solid rgba(34, 211, 238, 0.34);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.evo-neural-tip-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.evo-tip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.evo-neural-tip-sub {
+  margin-top: 2px;
+  font-size: 0.74rem;
+  color: var(--evo-muted);
+}
+
+.evo-nebula-caption {
+  position: absolute;
+  top: 78px;
+  left: 24px;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.evo-caption-title {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: rgba(226, 232, 240, 0.78);
+  letter-spacing: 0.01em;
+}
+
+.evo-caption-legend {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.76rem;
+  color: var(--evo-muted);
+}
+
+.evo-caption-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.evo-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.evo-dot-cyan { background: var(--evo-cyan); box-shadow: 0 0 8px var(--evo-cyan); }
+.evo-dot-amber { background: var(--evo-amber); box-shadow: 0 0 8px var(--evo-amber); }
+.evo-dot-emerald { background: var(--evo-emerald); box-shadow: 0 0 8px var(--evo-emerald); }
+.evo-dot-rose { background: var(--evo-rose); box-shadow: 0 0 8px var(--evo-rose); }
+
+/* 左下角悬浮星云控制岛 */
+.evo-nebula-controls {
+  position: absolute;
+  left: 24px;
+  bottom: 84px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 14px;
+  background: rgba(9, 13, 29, 0.64);
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+
+.evo-layer-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 2px;
+  border-radius: 10px;
+}
+
+.evo-mini-pill {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--evo-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.evo-mini-pill[aria-pressed='true'] {
+  background: rgba(34, 211, 238, 0.18);
+  color: var(--evo-cyan);
+}
+
+.evo-nebula-search {
+  width: 150px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  background: rgba(4, 6, 14, 0.55);
+  color: var(--evo-text);
+  font-family: inherit;
+  font-size: 0.78rem;
+  outline: none;
+}
+
+.evo-nebula-search:focus {
+  border-color: var(--evo-cyan);
+}
+
+.evo-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.evo-zoom-btn {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--evo-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.evo-zoom-btn:hover {
+  border-color: var(--evo-cyan);
+  background: rgba(34, 211, 238, 0.14);
+}
+
+/* 右侧 VisionOS 液态玻璃检视抽屉 */
+.evo-glass-drawer {
+  position: absolute;
+  top: 76px;
+  right: 20px;
+  bottom: 92px;
+  width: min(410px, calc(100vw - 32px));
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  background: var(--evo-glass-strong);
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  backdrop-filter: blur(28px) saturate(165%);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.evo-drawer-head {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid rgba(167, 139, 250, 0.16);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.evo-drawer-kicker {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--evo-cyan);
+  margin-bottom: 3px;
+}
+
+.evo-drawer-title {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.evo-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px 24px;
+}
+
+.evo-drawer-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.evo-drawer-rule {
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.evo-drawer-rule:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.evo-drawer-kv {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.82rem;
+  color: var(--evo-text);
+}
+
+.evo-drawer-cta {
+  appearance: none;
+  margin-top: 6px;
+  width: 100%;
+  border: 1px solid rgba(34, 211, 238, 0.42);
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(99, 102, 241, 0.24));
+  color: #f0f9ff;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.evo-drawer-cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.12);
+}
+
+/* 底部 VisionOS 液态玻璃 Dock */
+.evo-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(9, 13, 29, 0.72);
+  border: 1px solid rgba(167, 139, 250, 0.26);
+  backdrop-filter: blur(26px) saturate(180%);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  max-width: calc(100vw - 24px);
+}
+
+.evo-dock-item {
+  position: relative;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--evo-muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.evo-dock-item:hover {
+  color: var(--evo-text);
+}
+
+.evo-dock-item[aria-selected='true'] {
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.evo-dock-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(139, 92, 246, 0.28));
+  border: 1px solid rgba(34, 211, 238, 0.36);
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.24);
+  z-index: 0;
+}
+
+.evo-dock-content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 模式 2/3/4 空间主容器（避开顶部导航岛与底部 Dock） */
+.evo-spatial-main {
+  position: relative;
+  z-index: 10;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 84px 22px 108px;
+}
+
+.evo-h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #f8fafc;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.evo-meta-text {
+  font-size: 0.8125rem;
+  color: var(--evo-muted);
+}
+
+.evo-bento-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+/* 不对称极光 Bento 魔方网格 */
+.evo-pulse-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.evo-bento-span-12 { grid-column: span 12; min-width: 0; }
+.evo-bento-span-7 { grid-column: span 7; min-width: 0; }
+.evo-bento-span-6 { grid-column: span 6; min-width: 0; }
+.evo-bento-span-5 { grid-column: span 5; min-width: 0; }
+.evo-bento-full { height: 100%; }
+
+/* 激光轨迹图 */
+.evo-chart-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.evo-laser-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: rgba(4, 6, 14, 0.52);
+  border: 1px solid rgba(167, 139, 250, 0.14);
+  font-size: 0.8rem;
+  color: var(--evo-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.evo-laser-telemetry strong { color: #f8fafc; }
+
+.evo-laser-svg {
+  width: 100%;
+  height: 256px;
+  display: block;
+}
+
+/* 全息环形胜率仪 */
+.evo-holo-layout {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+.evo-holo-gauge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: 0 auto;
+}
+
+.evo-holo-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.evo-holo-value {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.evo-holo-label {
+  font-size: 0.74rem;
+  color: var(--evo-cyan);
+  margin-top: 2px;
+}
+
+.evo-holo-sub {
+  font-size: 0.7rem;
+  color: var(--evo-muted);
+}
+
+.evo-holo-stats {
+  flex: 1;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.evo-holo-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.evo-holo-stat-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.evo-stat-big {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.25;
+}
+
+/* 战法发光能量进度条 */
+.evo-energy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.evo-energy-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(4, 6, 14, 0.44);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.evo-energy-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.evo-energy-name {
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.evo-energy-metrics {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.evo-energy-track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.12);
+  overflow: hidden;
+}
+
+.evo-energy-fill {
+  height: 100%;
+  border-radius: 999px;
+  transform-origin: left center;
+}
+
+.evo-fill-emerald {
+  background: linear-gradient(90deg, #22d3ee, #34d399);
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.5);
+}
+
+.evo-fill-amber {
+  background: linear-gradient(90deg, #fbbf24, #f59e0b);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.45);
+}
+
+.evo-fill-rose {
+  background: linear-gradient(90deg, #fb7185, #e11d48);
+  box-shadow: 0 0 12px rgba(251, 113, 133, 0.45);
+}
+
+.evo-pulse-lessons {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(167, 139, 250, 0.14);
+}
+
+.evo-sub-head {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--evo-violet);
+  letter-spacing: 0.02em;
+  margin-bottom: 8px;
+}
+
+.evo-lesson-pulse-list,
+.evo-reason-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.evo-lesson-pulse-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.83rem;
+  color: #e2e8f0;
+}
+
+.evo-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--evo-cyan);
+  box-shadow: 0 0 8px var(--evo-cyan);
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+.evo-reason-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(251, 191, 36, 0.06);
+  border: 1px solid rgba(251, 191, 36, 0.14);
+  font-size: 0.82rem;
+  color: #e2e8f0;
+}
+
+/* 可点击卖飞与风控复盘光带 */
+.evo-replay-ribbon {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+.evo-ribbon-card .evo-glass-inner {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.evo-ribbon-rose { border-color: rgba(251, 113, 133, 0.28); }
+.evo-ribbon-amber { border-color: rgba(251, 191, 36, 0.28); }
+
+.evo-ribbon-top,
+.evo-ribbon-main,
+.evo-ribbon-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.evo-ribbon-main strong { font-size: 0.98rem; color: #f8fafc; }
+
+.evo-ribbon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--evo-cyan);
+}
+
+/* 模式 3：思维脉冲回放工作台 */
+.evo-anatomy-layout {
+  display: grid;
+  grid-template-columns: 356px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.evo-replay-sidebar {
+  min-width: 0;
+}
+
+.evo-replay-stage {
+  min-width: 0;
+}
+
+.evo-filter-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.evo-segmented {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(4, 6, 14, 0.56);
+  border: 1px solid rgba(167, 139, 250, 0.18);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.evo-segmented-full {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.evo-seg-tab {
+  position: relative;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--evo-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: center;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.evo-seg-tab:hover:not(:disabled) { color: #f8fafc; }
+.evo-seg-tab:disabled { opacity: 0.34; cursor: not-allowed; }
+.evo-seg-tab[aria-selected='true']:not(.evo-seg-rel) {
+  background: rgba(34, 211, 238, 0.18);
+  color: var(--evo-cyan);
+  font-weight: 600;
+}
+
+.evo-seg-tab[aria-selected='true'].evo-seg-rel {
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+.evo-seg-pill-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(139, 92, 246, 0.28));
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  z-index: 0;
+}
+
+.evo-seg-label {
+  position: relative;
+  z-index: 1;
+}
+
+.evo-tab-count {
+  font-size: 0.72rem;
+  opacity: 0.78;
+}
+
+.evo-search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  background: rgba(4, 6, 14, 0.55);
+  color: var(--evo-text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  outline: none;
+  transition: border-color 180ms ease;
+}
+
+.evo-search-input:focus { border-color: var(--evo-cyan); }
+
+.evo-decision-list-wrap {
+  position: relative;
+  margin: 0 -22px -20px;
+}
+
+.evo-decision-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.evo-list-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(12, 16, 36, 0), rgba(12, 16, 36, 0.92));
+}
+
+.evo-decision-row {
+  appearance: none;
+  width: 100%;
+  border: none;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  padding: 13px 20px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background-color 160ms ease;
+}
+
+.evo-decision-row:hover { background: var(--evo-glass-hover); }
+.evo-decision-row[aria-selected='true'] {
+  background: rgba(34, 211, 238, 0.08);
+  box-shadow: inset 3px 0 0 var(--evo-cyan);
+}
+
+.evo-row-top,
+.evo-row-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.evo-row-name { font-weight: 600; color: #f8fafc; }
+.evo-row-meta { font-size: 0.78rem; color: var(--evo-muted); }
+
+.evo-type-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.evo-type-buy { background: var(--evo-cyan-soft); color: var(--evo-cyan); }
+.evo-type-sell { background: rgba(251, 191, 36, 0.14); color: var(--evo-amber); }
+.evo-type-veto { background: var(--evo-violet-soft); color: #c4b5fd; }
+
+.evo-replay-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.evo-ghost-pill {
+  appearance: none;
+  border: 1px solid rgba(34, 211, 238, 0.34);
+  background: rgba(34, 211, 238, 0.1);
+  color: #e0f2fe;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.evo-ghost-pill:hover {
+  background: rgba(34, 211, 238, 0.22);
+  border-color: var(--evo-cyan);
+}
+
+/* 发光神经脉冲时间轴 */
+.evo-neural-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 6px;
+}
+
+.evo-conduit-line {
+  position: absolute;
+  left: 14px;
+  top: 22px;
+  bottom: 22px;
+  width: 2px;
+  background: rgba(167, 139, 250, 0.2);
+  overflow: hidden;
+}
+
+.evo-conduit-beam {
+  width: 100%;
+  height: 70px;
+  background: linear-gradient(to bottom, transparent, #22d3ee, #a78bfa, transparent);
+}
+
+.evo-pulse-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.evo-step-node {
+  position: relative;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0f22;
+  margin-top: 8px;
+}
+
+.evo-node-cyan { color: var(--evo-cyan); border: 1.5px solid var(--evo-cyan); box-shadow: 0 0 14px rgba(34, 211, 238, 0.45); }
+.evo-node-violet { color: var(--evo-violet); border: 1.5px solid var(--evo-violet); box-shadow: 0 0 14px rgba(167, 139, 250, 0.45); }
+.evo-node-indigo { color: #818cf8; border: 1.5px solid #818cf8; box-shadow: 0 0 14px rgba(129, 140, 248, 0.45); }
+.evo-node-emerald { color: var(--evo-emerald); border: 1.5px solid var(--evo-emerald); box-shadow: 0 0 14px rgba(52, 211, 153, 0.45); }
+
+.evo-step-glass {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(4, 6, 14, 0.48);
+  border: 1px solid rgba(167, 139, 250, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.evo-step-stage {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--evo-cyan);
+}
+
+.evo-step-text {
+  color: #f1f5f9;
+  line-height: 1.65;
+}
+
+.evo-kv-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 0.8rem;
+  color: var(--evo-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.evo-kv-row strong { color: #f8fafc; font-weight: 600; }
+
+.evo-scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.evo-scenario-item {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.evo-sc-label { font-size: 0.72rem; font-weight: 600; }
+.evo-sc-met .evo-sc-label { color: var(--evo-emerald); }
+.evo-sc-miss .evo-sc-label { color: var(--evo-amber); }
+.evo-sc-stop .evo-sc-label { color: var(--evo-rose); }
+
+/* 规则与案例胶囊（抽屉复用） */
+.evo-rule-toggle {
+  appearance: none;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0;
+}
+
+.evo-rule-title { min-width: 0; word-break: break-word; }
+
+.evo-rule-body {
+  margin-top: 6px;
+  font-size: 0.84rem;
+  color: var(--evo-muted);
+}
+
+.evo-rule-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.evo-rule-details {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--evo-muted);
+  font-size: 0.82rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.evo-case-chips {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.evo-case-chip {
+  font-size: 0.72rem;
+  color: var(--evo-amber);
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+/* 模式 4：简报卷轴 & 暗色星云 Markdown */
+.evo-archive-layout {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.evo-archive-head { align-items: center; }
+.evo-slot-short { display: none; }
+
+.evo-md {
+  color: var(--evo-text);
+  font-size: 0.875rem;
+  line-height: 1.72;
+  word-break: break-word;
+}
+
+.evo-md-compact {
+  color: inherit;
+  font-size: inherit;
+  line-height: 1.62;
+}
+
+.evo-md p { margin: 0 0 10px; }
+.evo-md-compact p { margin: 0; }
+.evo-md p:last-child { margin-bottom: 0; }
+
+.evo-md h1,
+.evo-md h2,
+.evo-md h3,
+.evo-md h4 {
+  margin: 20px 0 10px;
+  color: #f8fafc;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.evo-md h3 {
+  font-size: 1.02rem;
+  color: var(--evo-cyan);
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(167, 139, 250, 0.2);
+}
+
+.evo-md-quote {
+  margin: 0 0 16px;
+  padding: 13px 16px;
+  border-left: 3px solid var(--evo-cyan);
+  background: linear-gradient(90deg, rgba(34, 211, 238, 0.1), rgba(139, 92, 246, 0.05));
+  border-radius: 0 12px 12px 0;
+  color: #f1f5f9;
+}
+
+.evo-md hr {
+  border: none;
+  border-top: 1px solid rgba(167, 139, 250, 0.16);
+  margin: 20px 0;
+}
+
+.evo-md ul,
+.evo-md ol {
+  margin: 8px 0 12px;
+  padding-left: 20px;
+}
+
+.evo-md strong { color: #f8fafc; font-weight: 600; }
+
+.evo-md-inline-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84em;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(167, 139, 250, 0.16);
+  color: #ddd6fe;
+}
+
+.evo-md-code-block {
+  display: block;
+  overflow-x: auto;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(4, 6, 14, 0.72);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+}
+
+.evo-md-link { color: var(--evo-cyan); text-decoration: none; }
+.evo-md-link:hover { text-decoration: underline; }
+
+.evo-md-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 12px 0 18px;
+  border: 1px solid rgba(167, 139, 250, 0.18);
+  border-radius: 12px;
+  background: rgba(4, 6, 14, 0.5);
+}
+
+.evo-md-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.evo-md-table th {
+  text-align: left;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: rgba(30, 27, 75, 0.45);
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(167, 139, 250, 0.2);
+  white-space: nowrap;
+}
+
+.evo-md-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  color: var(--evo-text);
+  vertical-align: top;
+}
+
+.evo-md-table td:first-child { white-space: nowrap; }
+.evo-md-table tbody tr:nth-child(even) { background: rgba(167, 139, 250, 0.03); }
+.evo-md-table tbody tr:last-child td { border-bottom: none; }
+
+/* 图标与语义色工具类 */
+.evo-icon-cyan { color: var(--evo-cyan); flex-shrink: 0; }
+.evo-icon-violet { color: var(--evo-violet); flex-shrink: 0; }
+.evo-icon-emerald { color: var(--evo-emerald); flex-shrink: 0; }
+.evo-icon-rose { color: var(--evo-rose); flex-shrink: 0; }
+
+.evo-text-cyan { color: var(--evo-cyan); }
+.evo-text-violet { color: var(--evo-violet); }
+.evo-text-green { color: var(--evo-emerald); }
+.evo-text-red { color: var(--evo-rose); }
+.evo-text-amber { color: var(--evo-amber); }
+.evo-text-muted { color: var(--evo-muted); }
+.evo-nowrap { white-space: nowrap; }
+
+/* 响应式适配 */
+@media (max-width: 1024px) {
+  .evo-bento-span-7,
+  .evo-bento-span-5,
+  .evo-bento-span-6 {
+    grid-column: span 12;
+  }
+
+  .evo-anatomy-layout,
+  .evo-archive-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .evo-scenario-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .evo-micro-telemetry {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .evo-archive-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .evo-archive-slots {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .evo-float-header {
+    top: 10px;
+    left: 12px;
+    right: 12px;
+  }
+
+  .evo-header-island {
+    height: 40px;
+    padding: 0 8px;
+  }
+
+  .evo-space-brand { font-size: 0.9rem; }
+  .evo-back-pill span { display: none; }
+  .evo-island-sep { display: none; }
+
+  .evo-nebula-caption {
+    top: 62px;
+    left: 14px;
+    right: 14px;
+  }
+
+  .evo-nebula-controls {
+    left: 12px;
+    right: 12px;
+    bottom: 78px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .evo-nebula-search {
+    width: 100%;
+    order: 3;
+  }
+
+  .evo-glass-drawer {
+    top: auto;
+    left: 10px;
+    right: 10px;
+    bottom: 76px;
+    width: auto;
+    max-height: 62dvh;
+  }
+
+  .evo-dock {
+    bottom: 12px;
+    padding: 5px;
+    gap: 2px;
+    width: calc(100vw - 20px);
+    justify-content: space-between;
+  }
+
+  .evo-dock-item {
+    flex: 1;
+    padding: 8px 6px;
+    font-size: 0.74rem;
+    text-align: center;
+  }
+
+  .evo-dock-content {
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .evo-spatial-main {
+    padding: 66px 12px 96px;
+  }
+
+  .evo-glass-inner {
+    padding: 16px 16px;
+  }
+
+  .evo-slot-full { display: none; }
+  .evo-slot-short { display: inline; }
+
+  .evo-laser-svg {
+    height: auto;
+    aspect-ratio: 760 / 264;
+  }
+
+  .evo-decision-list-wrap {
+    margin: 0 -16px -16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evo-orb,
+  .evo-border-beam::before,
+  .evo-loading-orb,
+  .evo-spin {
+    animation: none;
+  }
+}

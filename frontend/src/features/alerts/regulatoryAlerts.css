@@ -1,0 +1,51 @@
+.regulatory-panel { padding: 18px; }
+.regulatory-ribbon { border: 1px solid var(--line); border-radius: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.regulatory-controls { gap: 12px; }
+.regulatory-stock, .regulatory-disclosure { display: grid; grid-template-columns: minmax(145px, .65fr) minmax(0, 3fr); gap: 22px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.regulatory-stock-name a { color: var(--ink); font-size: 18px; text-decoration: none; }
+.regulatory-stock-name a:hover { color: var(--teal); }
+.regulatory-stock-signals { display: grid; min-width: 0; gap: 12px; }
+.regulatory-signal { min-width: 0; padding: 16px; border: 1px solid var(--line); background: var(--surface-soft); border-radius: 8px; }
+.regulatory-triggered { border-color: var(--red-line); }
+.regulatory-signal-header { margin-bottom: 16px; }
+.regulatory-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.regulatory-metric { min-width: 0; }
+.regulatory-metric + .regulatory-metric { border-left: 1px solid var(--line); padding-left: 16px; }
+.regulatory-caption { margin-bottom: 8px; color: var(--muted); font-size: 12px; }
+.regulatory-value { font-size: 27px; font-weight: 650; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.regulatory-value small { margin-left: 4px; font-size: 12px; font-weight: 400; }
+.regulatory-target, .regulatory-distance { color: var(--amber); }
+.regulatory-triggered .regulatory-distance { color: var(--red); }
+.regulatory-secondary { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.regulatory-secondary strong { font-weight: 550; }
+.regulatory-rule-line { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.7; }
+.regulatory-rule-line strong { color: var(--ink); font-weight: 550; font-variant-numeric: tabular-nums; }
+.regulatory-rule-line span { margin: 0 8px; }
+.mantine-Drawer-content .regulatory-metrics { gap: 8px; }
+.mantine-Drawer-content .regulatory-metric + .regulatory-metric { padding-left: 8px; }
+.mantine-Drawer-content .regulatory-value { font-size: 20px; }
+.regulatory-disclosure { grid-template-columns: minmax(120px, .7fr) minmax(145px, .8fr) minmax(0, 2fr) auto; }
+.regulatory-empty { padding: 28px 16px; text-align: center; background: var(--surface-soft); border-radius: 8px; }
+.regulatory-missing { background: var(--surface-soft); }
+.regulatory-rise { color: var(--red); }
+.regulatory-fall { color: var(--green); }
+@media (max-width: 900px) {
+  .regulatory-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .regulatory-stock { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .regulatory-stock-name { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .regulatory-stock-name > button { grid-column: 2; grid-row: 1 / 3; }
+  .regulatory-disclosure { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+  .regulatory-disclosure > :nth-child(3) { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .regulatory-panel { padding: 12px; }
+  .regulatory-controls > *, .regulatory-controls > * > * { max-width: 100%; }
+  .regulatory-controls > .mantine-SegmentedControl-root { width: 100%; }
+  .regulatory-signal { width: 100%; padding: 12px; }
+  .regulatory-metrics { gap: 8px; }
+  .regulatory-metric + .regulatory-metric { padding-left: 8px; }
+  .regulatory-caption, .regulatory-secondary { font-size: 11px; }
+  .regulatory-value { font-size: 20px; }
+  .regulatory-disclosure { grid-template-columns: minmax(0, 1fr); }
+  .regulatory-disclosure > :nth-child(3) { grid-column: auto; }
+}
